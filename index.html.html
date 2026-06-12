@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVON SK!N 小膚肌 客製化選購指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --avon-red: #E8003D;
+  --avon-red-light: #fff0f4;
+  --glow: #D4820A;
+  --glow-light: #FFF8EC;
+  --glow-mid: #F5E0B0;
+  --calm: #0B6E4F;
+  --calm-light: #EDF7F3;
+  --calm-mid: #B2DDD0;
+  --hug: #4E3AA8;
+  --hug-light: #F0EEFF;
+  --hug-mid: #C9C0F0;
+  --ink: #1A1A1A;
+  --muted: #6B6B6B;
+  --border: #E8E8E8;
+  --bg: #FAFAFA;
+  --white: #FFFFFF;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* HERO */
+.hero {
+  background: var(--avon-red);
+  color: white;
+  padding: 80px 40px 72px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; left: -40px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  letter-spacing: -0.01em;
+}
+.hero-title em {
+  font-style: italic;
+  opacity: 0.85;
+}
+.hero-sub {
+  font-size: 16px;
+  opacity: 0.8;
+  max-width: 480px;
+  margin: 0 auto 40px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.hero-qs {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-q {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 40px;
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 400;
+  backdrop-filter: blur(4px);
+}
+.hero-q span {
+  opacity: 0.6;
+  margin-right: 6px;
+  font-size: 12px;
+}
+
+/* SECTION WRAPPER */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 72px 32px;
+}
+.section-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--avon-red);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.section-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* GUIDE GRID */
+.guide-col {
+  margin-bottom: 40px;
+}
+.guide-q-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.guide-q-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.g-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--white);
+  transition: box-shadow 0.2s;
+}
+.g-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+.g-card-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+.icon-glow { background: var(--glow-light); color: var(--glow); }
+.icon-calm { background: var(--calm-light); color: var(--calm); }
+.icon-hug  { background: var(--hug-light);  color: var(--hug);  }
+.g-card-trigger {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+.g-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.g-card-product {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-top: 8px;
+  letter-spacing: 0.03em;
+}
+.pill-glow { background: var(--glow-mid); color: var(--glow); }
+.pill-calm { background: var(--calm-mid); color: var(--calm); }
+.pill-hug  { background: var(--hug-mid);  color: var(--hug);  }
+
+/* ADDON */
+.addon-banner {
+  background: linear-gradient(135deg, #fff8ec 0%, #fdf0fb 100%);
+  border: 1px solid #f0d8a0;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 8px;
+}
+.addon-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  background: #FFF3CD;
+  color: var(--glow);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.addon-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--glow);
+  margin-bottom: 4px;
+}
+.addon-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.addon-text strong { font-weight: 500; }
+
+/* DIVIDER */
+.divider {
+  height: 1px;
+  background: var(--border);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* SCENARIO SECTION */
+.sc-section {
+  padding: 64px 32px;
+}
+.sc-section.sc-glow { background: var(--glow-light); }
+.sc-section.sc-calm { background: var(--calm-light); }
+.sc-section.sc-hug  { background: var(--hug-light);  }
+
+.sc-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.sc-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.sc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 60px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: -4px;
+}
+.sc-num.c-glow { color: var(--glow-mid); }
+.sc-num.c-calm { color: var(--calm-mid); }
+.sc-num.c-hug  { color: var(--hug-mid);  }
+.sc-tag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sc-tag.c-glow { color: var(--glow); }
+.sc-tag.c-calm { color: var(--calm); }
+.sc-tag.c-hug  { color: var(--hug);  }
+.sc-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.sc-desc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* RITUAL FLOW */
+.ritual-flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  margin-bottom: 28px;
+  position: relative;
+}
+.ritual-flow::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(16.66% + 16px);
+  right: calc(16.66% + 16px);
+  height: 1px;
+  background: var(--border);
+  z-index: 0;
+}
+.rf-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+.rf-dot {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+  border: 2px solid var(--white);
+}
+.rf-dot.d-glow { background: var(--glow-light); color: var(--glow); border-color: var(--glow-mid); }
+.rf-dot.d-calm { background: var(--calm-light); color: var(--calm); border-color: var(--calm-mid); }
+.rf-dot.d-hug  { background: var(--hug-light);  color: var(--hug);  border-color: var(--hug-mid);  }
+.rf-dot.d-add  { background: var(--white); border: 1.5px dashed var(--border); color: var(--muted); }
+.rf-step-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.rf-product {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.rf-hint {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* INSIGHT + RITUAL STEPS */
+.sc-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.insight-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+}
+.insight-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.insight-text {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.steps-card {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+}
+.steps-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.step-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.step-row:last-child { margin-bottom: 0; }
+.step-circle {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-content { flex: 1; }
+.step-main {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.5;
+  font-weight: 400;
+}
+.step-hint {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* TIMELINE (Scenario 3) */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item { display: flex; gap: 14px; }
+.tl-left { display: flex; flex-direction: column; align-items: center; width: 22px; flex-shrink: 0; }
+.tl-circle {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--hug-light);
+  border: 1.5px solid var(--hug-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; color: var(--hug);
+}
+.tl-line { width: 1px; flex: 1; background: var(--hug-mid); min-height: 18px; margin: 3px 0; }
+.tl-content { padding-bottom: 18px; flex: 1; }
+.tl-phase { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hug); margin-bottom: 3px; }
+.tl-main { font-size: 13px; color: var(--ink); line-height: 1.5; font-weight: 400; }
+.tl-hint { font-size: 11px; color: var(--muted); margin-top: 2px; font-style: italic; }
+
+/* FOOTER */
+.footer {
+  background: var(--avon-red);
+  color: white;
+  text-align: center;
+  padding: 48px 32px;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+.footer-sub {
+  font-size: 13px;
+  opacity: 0.65;
+  font-weight: 300;
+}
+
+@media (max-width: 640px) {
+  .cards-row, .ritual-flow, .sc-bottom { grid-template-columns: 1fr; }
+  .ritual-flow::before { display: none; }
+  .hero { padding: 56px 24px 52px; }
+  .section, .sc-section { padding: 48px 20px; }
+  .sc-header { flex-direction: column; gap: 10px; }
+  .sc-num { font-size: 42px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">AVON SK!N 小膚肌</div>
+  <h1 class="hero-title">兩個問題，<br><em>找到你的專屬組合</em></h1>
+  <p class="hero-sub">潔依狀況選，霜依需求換。<br>不是固定配方，是為你客製化的保養邏輯。</p>
+  <div class="hero-qs">
+    <div class="hero-q"><span>Q1</span>今天想先解決什麼？→ 選你的潔</div>
+    <div class="hero-q"><span>Q2</span>今晚皮膚最需要什麼？→ 選你的霜</div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<div class="section">
+  <div class="section-eyebrow">選購指南</div>
+  <h2 class="section-title">自由搭，不設限</h2>
+  <p class="section-sub">潔固定選一款，霜跨系列自由換，Add-on 隨時升級</p>
+
+  <div class="guide-col">
+    <div class="guide-q-label">Q1 — 今天想先解決什麼？選你的潔</div>
+    <div class="cards-row">
+      <div class="g-card">
+        <div class="g-card-icon icon-glow">✦</div>
+        <div class="g-card-trigger">想提亮／有帶妝</div>
+        <div class="g-card-title">C亮閃閃<br>洗卸潔膚凝露</div>
+        <div class="g-card-product">溫和卸妝，同步啟動提亮</div>
+        <div class="pill pill-glow">維他命C × 木瓜精華</div>
+      </div>
+      <div class="g-card">
+        <div class="g-card-icon icon-calm">⟁</div>
+        <div class="g-card-trigger">皮膚容易敏感</div>
+        <div class="g-card-title">積雪草秀秀<br>兩用潔膚水</div>
+        <div class="g-card-product">溫和潔淨，舒敏抗氧</div>
+        <div class="pill pill-calm">積雪草 × B5</div>
+      </div>
+      <div class="g-card">
+        <div class="g-card-icon icon-hug">◉</div>
+        <div class="g-card-trigger">今天有帶眼妝</div>
+        <div class="g-card-title">乳木果淨淨<br>雙眼卸妝乳</div>
+        <div class="g-card-product">溫和溶解，順帶滋養睫毛</div>
+        <div class="pill pill-hug">神經醯胺 × 乳木果油</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-col">
+    <div class="guide-q-label">Q2 — 今晚皮膚最需要什麼？選你的霜</div>
+    <div class="cards-row">
+      <div class="g-card">
+        <div class="g-card-icon icon-glow">✦</div>
+        <div class="g-card-trigger">想發光</div>
+        <div class="g-card-title">C亮閃閃<br>雙效護膚乳霜</div>
+        <div class="g-card-product">提亮肌膚，補水滋潤</div>
+        <div class="pill pill-glow">提亮 × 補水</div>
+      </div>
+      <div class="g-card">
+        <div class="g-card-icon icon-calm">⟁</div>
+        <div class="g-card-trigger">想舒緩敏感</div>
+        <div class="g-card-title">積雪草秀秀<br>雙效護膚乳霜</div>
+        <div class="g-card-product">舒敏抗炎，防護補水</div>
+        <div class="pill pill-calm">舒敏 × 防護</div>
+      </div>
+      <div class="g-card">
+        <div class="g-card-icon icon-hug">◉</div>
+        <div class="g-card-trigger">想深度保濕</div>
+        <div class="g-card-title">神經醯胺抱抱<br>雙效乳霜</div>
+        <div class="g-card-product">極致滋養，高效保濕</div>
+        <div class="pill pill-hug">滋養 × 屏障</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="addon-banner">
+    <div class="addon-icon">＋</div>
+    <div>
+      <div class="addon-label">Add-on — 想讓發光感升級？</div>
+      <div class="addon-text">在任何組合加上 <strong>C亮閃閃洗顏角質凝露</strong>。角質代謝後，後續霜的吸收效果直接放大——先讓皮膚穩定，再加入這一步，發光感才是真的。</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SCENARIO 1 -->
+<section class="sc-section sc-glow">
+  <div class="sc-inner">
+    <div class="sc-header">
+      <div class="sc-num c-glow">01</div>
+      <div>
+        <div class="sc-tag c-glow">Scenario 1</div>
+        <h3 class="sc-headline">想亮肌，但容易敏感</h3>
+        <p class="sc-desc">潔的時候準備好膚色，霜的時候先安撫敏感。兩件事，同時顧到。</p>
+      </div>
+    </div>
+
+    <div class="ritual-flow">
+      <div class="rf-item">
+        <div class="rf-dot d-glow">✦</div>
+        <div class="rf-step-label">Step 1 — 潔</div>
+        <div class="rf-product">C亮閃閃<br>洗卸潔膚凝露</div>
+        <div class="rf-hint">維他命C × 木瓜精華<br>溫和卸妝啟動提亮</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-calm">⟁</div>
+        <div class="rf-step-label">Step 2 — 霜</div>
+        <div class="rf-product">積雪草秀秀<br>雙效護膚乳霜</div>
+        <div class="rf-hint">積雪草 × B5<br>舒敏優先，讓肌膚喘口氣</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-add">＋</div>
+        <div class="rf-step-label">Add-on — 之後加</div>
+        <div class="rf-product">C亮閃閃<br>洗顏角質凝露</div>
+        <div class="rf-hint">肌膚穩定後加入<br>每週2–3次，發光升級</div>
+      </div>
+    </div>
+
+    <div class="sc-bottom">
+      <div class="insight-card">
+        <div class="insight-label">為什麼這樣搭？</div>
+        <div class="insight-text">潔跟霜不一定要同系列。C亮閃閃的潔負責清潔提亮，霜先讓敏感肌喘口氣——等皮膚穩定了，再用角質凝露把發光感拉滿。</div>
+      </div>
+      <div class="steps-card">
+        <div class="steps-label">晚間儀式流程</div>
+        <div class="step-row">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <div class="step-main">C亮閃閃凝露輕柔帶走彩妝</div>
+            <div class="step-hint">畫圈，不施力</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <div class="step-main">（有用角質凝露）輕推30秒後洗淨</div>
+            <div class="step-hint">每週2–3次即可</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <div class="step-main">積雪草秀秀乳霜用掌心溫壓</div>
+            <div class="step-hint">不搓揉，敏感處多停留幾秒</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 2 -->
+<section class="sc-section sc-hug">
+  <div class="sc-inner">
+    <div class="sc-header">
+      <div class="sc-num c-hug">02</div>
+      <div>
+        <div class="sc-tag c-hug">Scenario 2</div>
+        <h3 class="sc-headline">皮膚很乾，今天有帶眼妝</h3>
+        <p class="sc-desc">卸完不緊繃，抹上去像給臉一個晚安擁抱。</p>
+      </div>
+    </div>
+
+    <div class="ritual-flow">
+      <div class="rf-item">
+        <div class="rf-dot d-hug">◉</div>
+        <div class="rf-step-label">Step 1 — 潔</div>
+        <div class="rf-product">乳木果淨淨<br>雙眼卸妝乳</div>
+        <div class="rf-hint">乳液質地不拉扯<br>順帶滋養睫毛根部</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-hug">◉</div>
+        <div class="rf-step-label">Step 2 — 霜</div>
+        <div class="rf-product">神經醯胺抱抱<br>雙效乳霜</div>
+        <div class="rf-hint">精華與乳霜二合一<br>一抹如被雲朵接住</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-add">＋</div>
+        <div class="rf-step-label">Add-on — 超乾的夜晚</div>
+        <div class="rf-product">抱抱乳霜<br>疊兩次</div>
+        <div class="rf-hint">第一層吸收後再補一次<br>屏障修護翻倍</div>
+      </div>
+    </div>
+
+    <div class="sc-bottom">
+      <div class="insight-card">
+        <div class="insight-label">淨淨儀式 — 卸妝手法</div>
+        <div class="insight-text">眼睛周圍是全臉最薄的地方。卸妝乳擠在化妝棉上，輕蓋眼皮停留15秒，再用無名指畫小圈帶走。不施力，不拉扯。</div>
+      </div>
+      <div class="steps-card">
+        <div class="steps-label">抱抱按摩三步驟</div>
+        <div class="step-row">
+          <div class="step-circle">1</div>
+          <div class="step-content">
+            <div class="step-main">豌豆大小乳霜放手心，等3秒讓它融化</div>
+            <div class="step-hint">感受溫度</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-circle">2</div>
+          <div class="step-content">
+            <div class="step-main">雙掌輕輕包覆整張臉，停留5秒</div>
+            <div class="step-hint">像給臉一個擁抱</div>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-circle">3</div>
+          <div class="step-content">
+            <div class="step-main">指腹從臉頰向外輕壓，乾燥處多停幾秒</div>
+            <div class="step-hint">不搓揉，用壓的</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO 3 -->
+<section class="sc-section sc-calm">
+  <div class="sc-inner">
+    <div class="sc-header">
+      <div class="sc-num c-calm">03</div>
+      <div>
+        <div class="sc-tag c-calm">Scenario 3</div>
+        <h3 class="sc-headline">敏感肌也想發光</h3>
+        <p class="sc-desc">不用為了發光犧牲穩定。先讓皮膚有安全感，光自然就來了。</p>
+      </div>
+    </div>
+
+    <div class="ritual-flow">
+      <div class="rf-item">
+        <div class="rf-dot d-calm">⟁</div>
+        <div class="rf-step-label">Step 1 — 潔</div>
+        <div class="rf-product">積雪草秀秀<br>兩用潔膚水</div>
+        <div class="rf-hint">積雪草 × B5 × 燕麥<br>敏感肌不刺激的清潔</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-glow">✦</div>
+        <div class="rf-step-label">Step 2 — 霜</div>
+        <div class="rf-product">C亮閃閃<br>雙效護膚乳霜</div>
+        <div class="rf-hint">維他命C溫和提亮<br>敏感肌也能慢慢發光</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-dot d-add">＋</div>
+        <div class="rf-step-label">Add-on — 穩定後加</div>
+        <div class="rf-product">C亮閃閃<br>洗顏角質凝露</div>
+        <div class="rf-hint">觀察兩週後加入<br>發光感真正爆發</div>
+      </div>
+    </div>
+
+    <div class="sc-bottom">
+      <div class="insight-card">
+        <div class="insight-label">為什麼這樣搭？</div>
+        <div class="insight-text">敏感肌最大的誤區是「想發光就要猛刷酸」。用舒敏的方式潔淨、疊上溫和亮膚霜，皮膚穩定了，光澤感反而更持久——不是硬逼出來的，是自己長出來的。</div>
+      </div>
+      <div class="steps-card">
+        <div class="steps-label">敏感肌發光計畫</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-circle">1</div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-phase">第 1–2 週</div>
+              <div class="tl-main">積雪草潔膚水 ＋ C亮閃閃乳霜</div>
+              <div class="tl-hint">每天早晚使用，觀察皮膚反應</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-circle">2</div><div class="tl-line"></div></div>
+            <div class="tl-content">
+              <div class="tl-phase">第 3 週起（穩定後）</div>
+              <div class="tl-main">加入 C亮閃閃角質凝露，每週2次</div>
+              <div class="tl-hint">角質代謝後，霜的吸收更好，發光感升級</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-left"><div class="tl-circle">3</div></div>
+            <div class="tl-content">
+              <div class="tl-phase">長期維持</div>
+              <div class="tl-main">三款穩定搭配，發光是日常</div>
+              <div class="tl-hint">之後可以再疊加其他系列的霜，繼續客製化</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">AVON SK!N</div>
+  <div class="footer-sub">智慧護膚，簡化日常繁瑣，專注關鍵修護</div>
+</footer>
+
+</body>
+</html>
